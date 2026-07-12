@@ -7,24 +7,27 @@ import {
   FlatList,
   TextInput} from "react-native";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { useSelector } from "react-redux";
 
-const CATEGORIES = [
-  { id: "1", name: "Food", icon: "🍔", type: "expense" },
-  { id: "2", name: "Transport", icon: "🚗", type: "expense" },
-  { id: "3", name: "Shopping", icon: "🛍️", type: "expense" },
-  { id: "4", name: "Entertainment", icon: "🎮", type: "expense" },
-  { id: "5", name: "Bills", icon: "📜", type: "expense" },
-  { id: "6", name: "Salary", icon: "💰", type: "income" },
-  { id: "7", name: "Gift", icon: "🎁", type: "income" },
-  { id: "8", name: "Other", icon: "✨", type: "expense" },
-  { id: "9", name: "Invest", icon: "📈", type: "income" },
+const STATIC_CATEGORIES = [
+  { id: 1, name: "Food", icon: "🍔", type: "expense" },
+  { id: 2, name: "Transport", icon: "🚗", type: "expense" },
+  { id: 3, name: "Shopping", icon: "🛍️", type: "expense" },
+  { id: 4, name: "Entertainment", icon: "🎬", type: "expense" },
+  { id: 5, name: "Bills", icon: "📝", type: "expense" },
+  { id: 6, name: "Salary", icon: "💰", type: "income" },
+  { id: 7, name: "Gift", icon: "🎁", type: "income" },
+  { id: 8, name: "Other", icon: "💵", type: "expense" },
 ];
 
 const CategoryModal = ({ navigation, route }) => {
+  const { categories } = useSelector((state) => state.transactions);
   const { type, onSelect } = route.params || { type: "expense" };
   const [search, setSearch] = useState("");
 
-  const filteredCategories = CATEGORIES.filter(
+  const activeCategories = categories && categories.length > 0 ? categories : STATIC_CATEGORIES;
+
+  const filteredCategories = activeCategories.filter(
     (cat) =>
       cat.type === type &&
       cat.name.toLowerCase().includes(search.toLowerCase())
@@ -72,7 +75,7 @@ const CategoryModal = ({ navigation, route }) => {
       <FlatList
         data={filteredCategories}
         renderItem={renderItem}
-        keyExtractor={(item) => item.id}
+        keyExtractor={(item) => item.id.toString()}
         numColumns={3}
         className="px-4"
         contentContainerStyle={{ paddingBottom: 40 }}

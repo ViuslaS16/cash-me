@@ -52,9 +52,9 @@ const DashboardScreen = ({ navigation }) => {
       );
     }
     const firstBudget = budgets[0];
-    const categoryName = categories.find(c => c.id === firstBudget.category_id)?.name || "Category";
+    const categoryName = categories.find(c => c.id == firstBudget.category_id)?.name || "Category";
     const spentInCat = transactions
-      .filter(t => t.category_id === firstBudget.category_id && t.type === "expense")
+      .filter(t => t.category_id == firstBudget.category_id && t.type === "expense")
       .reduce((sum, t) => sum + (t.amount || 0), 0);
     const target = firstBudget.amount || 0;
     const progress = target > 0 ? Math.min((spentInCat / target) * 100, 100) : 0;

@@ -17,9 +17,9 @@ const BudgetScreen = () => {
   const colors = ["#06b6d4", "#ec4899", "#10b981", "#f59e0b"];
 
   const mappedBudgets = budgets.map((b, i) => {
-    const categoryName = categories.find((c) => c.id === b.category_id)?.name || "Unknown";
+    const categoryName = categories.find((c) => c.id == b.category_id)?.name || "Unknown";
     const spent = transactions
-      .filter((t) => t.category_id === b.category_id && t.type === "expense")
+      .filter((t) => t.category_id == b.category_id && t.type === "expense")
       .reduce((sum, t) => sum + (t.amount || 0), 0);
     return {
       id: b.id,
