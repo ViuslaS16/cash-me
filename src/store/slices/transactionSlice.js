@@ -58,13 +58,21 @@ export const addTransactionDb = createAsyncThunk(
       const { user } = getState().auth;
       if (!user) throw new Error("Not logged in");
 
+      let parsedDate = new Date();
+      if (tx.date) {
+        const tempDate = new Date(tx.date);
+        if (!isNaN(tempDate.getTime())) {
+          parsedDate = tempDate;
+        }
+      }
+
       const data = await prisma.transaction.create({
         data: {
           userId: user.id,
           title: tx.merchant || tx.description || "New Transaction",
           amount: tx.amount,
           type: tx.type,
-          date: tx.date ? new Date(tx.date) : new Date(),
+          date: parsedDate,
           categoryId: tx.category_id || null,
         },
         include: { category: true },
